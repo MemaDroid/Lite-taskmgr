@@ -1,0 +1,16 @@
+[package]
+name = "lite_taskmgr"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.27", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+sysinfo = "0.30"
+
+# Настройки сборки под минимальный размер и память
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
